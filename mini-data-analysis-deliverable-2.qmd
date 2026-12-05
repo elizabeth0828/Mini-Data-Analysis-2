@@ -24,7 +24,7 @@ library(moderndive)
 library(here)
 library(readr)
 #--- Add any other packages below this line ---#
-music <- read_csv("dat/RollingStone500.csv")
+music <- read_csv(here("dat", "RollingStone500.csv"))
 glimpse(music)
 
 ```
@@ -77,7 +77,7 @@ music_means
 
 
 ```
-Female artists mean popularity rank is 58 and male artists is 55.8. Therefore female have the higher mean popularity!
+Female artists mean popularity rank is 58.1 and male artists is 55.8. Therefore female have the higher mean popularity!
 <!----------------------------------------------------------------------------->
 
 
@@ -107,7 +107,7 @@ music_male |>
   ggplot(aes(pop)) +
   geom_histogram(bins=20) +
   labs(title = "Male Spotify Popularity",
-       x="Popularity rank", 
+       x="Popularity score", 
        y= "Count")
 
 
@@ -123,7 +123,7 @@ music_clean <- music |>
 music_clean |>
   ggplot(aes(x = gender)) +
   geom_bar() +
-  labs(title = "Number of Albums for Male vs Femal Artists",
+  labs(title = "Number of Albums for Male vs Female Artists",
        x = "Artist gender",
        y = "Number of albums")
 
@@ -203,9 +203,9 @@ Discussion:
 I created 3 histograms with 3 different amount of bins-- 10, 30, and 80 bins. Looking at the histogram with 10 bins,
 it appears that most male albums sit in the middle scale on popularity, around 40 to 75 pretty consistently with the most albums
 having around 55 on the popularity scale. However, looking at the bin size of 30, we see that the consistency is not the case at all.
-Popularity of 40 to 75 fluctuations a lot more. Albums are spread out and jump around and have the most count sitting at
-45 and 55. 80 bins is too specific and is not helpful for our need of a general range of men popularity in order to compare it to popularity of women.
-So I think 30 bins is the best option here.
+30 bins gives us enough information but it does not overlook important fluctuations.Popularity of 40 to 75 fluctuations a lot more. 
+Albums are spread out and jump around and have the most count sitting at 45 and 55. 80 bins is too specific and is not helpful 
+for our need of a general range of men popularity in order to compare it to popularity of women.So I think 30 bins is the best option here.
 
 **Secondary Question:**
 Does the artist(s) average age they released their album correspond 
@@ -229,7 +229,7 @@ music_age_pop |>
   geom_point(alpha = 0.5) +
   labs(title = "Age of Artists who Released Album vs Popularity",
        x = "Ave age of artists who released album",
-       y = "Popularity rank")
+       y = "Popularity score")
 ```
 
 Discussion:
@@ -292,7 +292,6 @@ Take a summary table that you made from Task 2.1, and write it as a csv file in 
 ```{r}
 
 write_csv(music_means, here("output", "music_means.csv"))
-music <- read_csv(here("dat", "RollingStone500.csv"))
 ```
 
 <!----------------------------------------------------------------------------->
@@ -307,7 +306,8 @@ Write your model object from Task 3.2 to an R binary file (an RDS), and load it 
 ```{r}
 saveRDS(model1, here("output", "model1.rds"))
 
-readRDS(here("output", "model1.rds"))
+model1_ <- readRDS(here("output", "model1.rds"))
+model1_
 ```
 
 <!----------------------------------------------------------------------------->
